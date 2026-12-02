@@ -3,7 +3,7 @@ Metacontextual reliance on observable proxies that have no necessary bearing on 
 
 ## 1. Overview
 
-When agent's experience worse outcomes they're often assumed to have insufficient merit or some moral deficiency that justifies the failure, i.e., they deserve it. This relies on the erroneous assumptions that agent's can expect the same return on investment per opportunity afforded to them and that they had they're afforded the same opportunities. In reality, agent's can expect differential evaluations based on traits that have no necessary bearing on the outcome and cannot normatively justify the disadvantage. Not only does this fact show that the overarching inference from outcome to merit/deficiency is fallacious, it has the further consequence of showing that the exact opposite relationship might be true; that those with better outcomes have *less* of the latent internal trait that the metacontext insists justifies the reward. 
+When agents experience worse outcomes they're often assumed to have insufficient merit or some moral deficiency that justifies the failure, i.e., they deserve it. This relies on the erroneous assumptions that agent's can expect the same return on investment per opportunity afforded to them and that they had they're afforded the same opportunities. In reality, agent's can expect differential evaluations based on traits that have no necessary bearing on the outcome and cannot normatively justify the disadvantage. Not only does this fact show that the overarching inference from outcome to merit/deficiency is fallacious, it has the further consequence of showing that the exact opposite relationship might be true; that those with better outcomes have *less* of the latent internal trait that the metacontext insists justifies the reward. 
 
 ## 2. Model
 
@@ -39,7 +39,7 @@ Two scenarios are considered in the simulation:
 
 The social reward is given by a sigmoid function:
 
-$$S(x) = \frac{1}{1 + e^{-x}}$$
+$$R(x) = \frac{1}{1 + e^{-x}}$$
 
 This captures saturation effects: beyond a point, additional perceived value yields diminishing social returns.
 
@@ -47,7 +47,7 @@ Crucially, evaluative rewards depend on the *perceived* proxy value, which might
 
 Agents maximise utility:
 
-$$U(I) = S(x) - C(I)$$
+$$U(I) = R(x) - C(I)$$
 
 by solving:
 
@@ -55,10 +55,18 @@ $$I^* = \arg \max_{I \geq 0} U(I)$$
 
 via numerical optimisation.
 
-The Metacontext is an instance of the Metacontext class parameterised by two lists: evaluators and weights, how much each evaluator is weighted. 
+The Metacontext is an instance of the Metacontext class parameterised by two lists: evaluators and weights (how much each evaluator is weighted). 
 
 # Results
 
+![curve of optimal investment vs proxy value](images/Proxy-Advantage-2.png)
+Figure 1: simulation for $$300$$ agents with proxy values linearly spaced in $$[-6,6]$$, $$c = 0.1$$, $$\gamma = 0.5$$, 1 evaluator with $$\alpha = 1.0$$ and $$\beta = 2.0$$, $$\sigma^2 = 0.1$$.
+
+The simulation produces:
+
+- A curve representing the expected optimal investment $$I^* (P)$$.
+- A noisy scatter of realised optimal investments under noisy evaluation.
+- equal-reward lines, all points on which have equal $$r = \frac{1}{1 + e^{-x}}$$
 
 
 The exact difference is besides the point. Really, this illustrates the fact that

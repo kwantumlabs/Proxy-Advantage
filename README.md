@@ -68,5 +68,15 @@ The simulation produces:
 - A noisy scatter of realised optimal investments under noisy evaluation.
 - equal-reward lines, all points on which have equal $$r = \frac{1}{1 + e^{-x}}$$
 
+**Proposition: The relationship between optimal investment and proxy value given a single evaluator**
 
-The exact difference is besides the point. Really, this illustrates the fact that
+if $$\alpha, \beta, I > 0$$, then
+
+$$ x < 0, \large \frac{\partial I^*}{\partial P} > 0 $$,
+
+$$ x = 0, \large \frac{\partial I^*}{\partial P} = 0 $$,
+
+and
+
+$$ x > 0, \large \frac{\partial I^*}{\partial P} < 0 $$.
+

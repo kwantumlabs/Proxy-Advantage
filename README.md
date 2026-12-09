@@ -3,7 +3,7 @@ Metacontextual reliance on observable proxies that have no necessary bearing on 
 
 ## 1. Overview
 
-When agents experience worse outcomes they're often assumed to have insufficient merit or some moral deficiency that justifies the failure, i.e., they deserve it. This relies on the erroneous assumptions that agent's can expect the same return on investment per opportunity afforded to them and that they had they're afforded the same opportunities. In reality, agent's can expect differential evaluations based on traits that have no necessary bearing on the outcome and cannot normatively justify the disadvantage. Not only does this fact show that the overarching inference from outcome to merit/deficiency is fallacious, it has the further consequence of showing that the exact opposite relationship might be true; that those with better outcomes have *less* of the latent internal trait that the metacontext insists justifies the reward. 
+When agents experience worse outcomes they're often assumed to have insufficient merit or some moral deficiency that justifies the failure, i.e., they deserve it. This relies on the erroneous assumptions that agent's can expect the same return on investment per opportunity afforded to them and that they had they're afforded the same opportunities. In reality, agent's can expect differential evaluations based on traits that have no necessary bearing on the outcome and cannot normatively justify the disadvantage. Not only does this fact show that the overarching inference from outcome to merit/deficiency is fallacious, it has the further consequence of showing that the exact opposite relationship might be true; that those with better outcomes have *less* of the latent internal trait/merit that the metacontext insists justifies the reward. 
 
 ## 2. Model
 
@@ -59,14 +59,14 @@ The Metacontext is an instance of the Metacontext class parameterised by two lis
 
 # Results
 
-![curve of optimal investment vs proxy value](images/Proxy-Advantage-2.png)
+![curve of optimal investment vs proxy value](images/proxy-advantage-2.png)
 Figure 1: simulation for $$300$$ agents with proxy values linearly spaced in $$[-6,6]$$, $$c = 0.1$$, $$\gamma = 0.5$$, 1 evaluator with $$\alpha = 1.0$$ and $$\beta = 2.0$$, $$\sigma^2 = 0.1$$.
 
 The simulation produces:
 
 - A curve representing the expected optimal investment $$I^* (P)$$.
 - A noisy scatter of realised optimal investments under noisy evaluation.
-- equal-reward lines, all points on which have equal $$r = \frac{1}{1 + e^{-x}}$$
+- equal-reward contours, all points on which have equal $$r = \frac{1}{1 + e^{-x}}$$
 
 **Proposition: The relationship between optimal investment and proxy value given a single evaluator**
 
@@ -140,6 +140,26 @@ The simulation reveals 3 distinct regimes:
 
 The scatter plot illustrates the effects of evaluative noise on realised investment outcomes. The noise term represents contextual factors in evaluators' judgements that are unrelated to the agent's investment or proxy value - the judge who gives lighter sentences right after lunch vs. right before, the boss who received good news that morning and approves a raise request they would've normally declined, etc.
 
+The optimal investment curve represents the expected relationship between proxy and optimal investment, and individual observations deviate from this relationship under noisy evaluation. Two categories of agents emerge:
+
+- **Lucky Agents**: those whose realised outcomes exceed what their investment would ordinarily warrant under noiseless evaluation.
+- **Unlucky Agents**: those whose realised outcomes fall below what their investment would ordinarily warrant under noiseless evaluation. 
+
+The equal-reward contours make the consequences of evaluative noise explicit. Each contour represent pairs $(P, I)$ that produce the same perceived value, and therefore the same social reward, under noiseless evaluation. Observations below the expected optimal investment represent agents who, owing to favourable evaluative noise, achieve their optimal reward despite investing less than would otherwise be required. Observations above the curve represent agents who must invest more than their expected optimum to achieve what would've been the optimal reward under noiseless evaluation. Vertical displacement moves agents to different equal-reward contours, representing a difference in the social reward associated with the realised outcome. Upward displacement corresponds to higher reward; downward displacement corresponds to a lower reward. 
+
+Notice that any individual equal-reward contour is not necessarily defined over the entire range of proxy values. For sufficiently advantaged agents, some reward levels are already below what they can be expected to obtain without investing anything at all. Attaining those reward levels would require actively deteriorating their own prospects (negative investment), which is outside the model's strategy space. This illustrates that the minimum expected reward available to an advantaged agent can exceed the reward that a disadvantaged agent must invest substantially to obtain. 
+
+# Asymmetrical Sacrifice and Unjustifiable Effort
+
+Evaluating social arrangements or subcultures by whether they are "viable" (whether some agents eventually persist, gain entry, or achieve recognition) misses the central normative distortion of proxy advantage. A system can remain technically "viable" while imposing radically unequal cultivation costs and sacrifices across proxy positions. 
+
+To see this, trace the equal-reward contour corresponding the reward obtained by an agent with proxy $P = 5.0$ acting normally (i.e., choosing its utility-maximising investment $I^*{(5)}$) 
+
+was very likely to just so happen to be born into.
 
 
-Take an agent of $$P=5$$ (one of those ones with mysteriously and unusually high merit that nobody can experimentally verify with good science somehow)
+# Improvements
+
+random sampling of mus so as not to hardcode in or out the boundaries
+
+upper tolerance of higher mus with lower intolerance

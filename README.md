@@ -70,13 +70,76 @@ The simulation produces:
 
 **Proposition: The relationship between optimal investment and proxy value given a single evaluator**
 
-if $$\alpha, \beta, I > 0$$, then
+if $$\alpha, \beta, c > 0$$ under perfect evaluation, then
 
-$$ x < 0, \large \frac{\partial I^*}{\partial P} > 0 $$,
+$$x < 0 \Leftrightarrow \large \frac{\partial I^*}{\partial P} > 0,$$
 
-$$ x = 0, \large \frac{\partial I^*}{\partial P} = 0 $$,
+$$x = 0 \Leftrightarrow \large \frac{\partial I^*}{\partial P} = 0,$$
 
 and
 
-$$ x > 0, \large \frac{\partial I^*}{\partial P} < 0 $$.
+$$x > 0 \Leftrightarrow \large \frac{\partial I^*}{\partial P} < 0.$$
 
+
+**Corollary 1: Peak effort occurs at a negative proxy value**
+
+Proof:
+
+$$
+\large \frac{\partial I\^\*}{\partial P} = 0 
+\implies 
+x = \alpha P_{\text{peak}} + \beta T(I_{\text{peak}}\^\*) = 0
+$$
+
+$$\implies P_{\text{peak}} = - \frac{\beta T(I_{\text{peak}}^*)}{\alpha}.$$
+
+And since $$I, \gamma > 0$$
+
+$$T(I_{\text{peak}}\^\*) = {I_{\text{peak}}\^\*}^\gamma > 0,$$
+
+it follows that
+
+$$P_{\text{peak}} < 0$$
+
+
+**Corollary 2: Proxy-advantaged agents are disincentivised from investing because of their already favourable evaluation**
+
+Proof:
+
+For $$\alpha, \beta > 0,$$ any agent $$P \geq 0$$ has
+
+$$x = \alpha P + \beta {I^*}^\gamma > 0$$
+
+and by the proposition
+
+$$\large \frac{\partial I^*}{\partial P} < 0$$
+
+Thus optimal investment decreases with proxy value or all agents who _aren't disadvantaged_ by their proxy. 
+
+The simulation reveals 3 distinct regimes:
+
+1. **High proxy agents**
+
+    - Receive relatively high perceived value, even at low investment in the latent internal trait.
+    - Have weaker marginal incentives to cultivate the trait.
+    - Invest less.
+    - May consequently appear effortlessly talented, naturally gifted, or "just better".
+
+2. **Moderately negative proxy agents**
+
+    - Experience steepest marginal returns on investment.
+    - Invest more relative to peers.
+    - May consequently appear obsessive, as they are overcompensating, or unusually insistent on demonstrating their ability. 
+
+3. **Low proxy agents**
+
+    - Occupy the saturated lower tail of the reward function.
+    - Experience negligible marginal returns on additional investment.
+    - Disengage.
+    - May consequently appear lazy, entitled, or unmotivated.
+
+The scatter plot illustrates the effects of evaluative noise on realised investment outcomes. The noise term represents contextual factors in evaluators' judgements that are unrelated to the agent's investment or proxy value - the judge who gives lighter sentences right after lunch vs. right before, the boss who received good news that morning and approves a raise request they would've normally declined, etc.
+
+
+
+Take an agent of $$P=5$$ (one of those ones with mysteriously and unusually high merit that nobody can experimentally verify with good science somehow)

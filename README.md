@@ -57,10 +57,10 @@ via numerical optimisation.
 
 The Metacontext is an instance of the Metacontext class parameterised by two lists: evaluators and weights (how much each evaluator is weighted). 
 
-# Results
+## 3. Results
 
 ![curve of optimal investment vs proxy value](images/proxy-advantage-2.png)
-Figure 1: simulation for $$300$$ agents with proxy values linearly spaced in $$[-6,6]$$, $$c = 0.1$$, $$\gamma = 0.5$$, 1 evaluator with $$\alpha = 1.0$$ and $$\beta = 2.0$$, $$\sigma^2 = 0.1$$.
+Figure 1: simulation for $$300$$ agents with proxy values linearly spaced in $[-6,6]$, $c = 0.1$, $\gamma = 0.5$, 1 evaluator with $\alpha = 1.0$ and $\beta = 2.0$, $\sigma^2 = 0.1$.
 
 The simulation produces:
 
@@ -149,13 +149,33 @@ The equal-reward contours make the consequences of evaluative noise explicit. Ea
 
 Notice that any individual equal-reward contour is not necessarily defined over the entire range of proxy values. For sufficiently advantaged agents, some reward levels are already below what they can be expected to obtain without investing anything at all. Attaining those reward levels would require actively deteriorating their own prospects (negative investment), which is outside the model's strategy space. This illustrates that the minimum expected reward available to an advantaged agent can exceed the reward that a disadvantaged agent must invest substantially to obtain. 
 
-# Asymmetrical Sacrifice and Unjustifiable Effort
+## 4. Asymmetrical Sacrifice and Unjustifiable Effort
 
 Evaluating social arrangements or subcultures by whether they are "viable" (whether some agents eventually persist, gain entry, or achieve recognition) misses the central normative distortion of proxy advantage. A system can remain technically "viable" while imposing radically unequal cultivation costs and sacrifices across proxy positions. 
 
-To see this, trace the equal-reward contour corresponding the reward obtained by an agent with proxy $P = 5.0$ acting normally (i.e., choosing its utility-maximising investment $I^*{(5)}$) 
+To see this, trace the equal-reward contour corresponding to the reward obtained by an agent with proxy $P = 5.0$ acting normally (i.e., choosing its utility-maximising investment $I^*{(5)}$) 
 
-was very likely to just so happen to be born into.
+![Equal-reward contour for P=5 optimal reward with P=-5 marked on the line](images/P-5-Optimal.png)
+
+Figure 2: Equal-reward contour corresponding to a $P=5$ agent's reward when acting normally under a single linear evaluator ($\alpha = 1.0$, $\beta = 2.0$, $c = 0.1$, $\gamma = 0.5$).
+
+Under a single linear evaluator ($\alpha = 1.0$, $\beta = 2.0$, $c = 0.1$, $\gamma = 0.5$, zero noise):
+
+- The $P = 5.0$ agent chooses $I^*(5) \approx 0.1066$ and receives an expected reward of $R \approx 0.9965$.
+- To attain the exact same reward level $R \approx 0.9965$ at $P = - 5.0$, an agent must invest $I_R(-5) \approx 28.3721$, more than **266** times the investment by the $P=5.0$ agent $(28.3721/0.1066 \approx 266.07)$.
+- A rational $P = - 5.0$ agent optimising under these conditions chooses $I^*(-5) \approx 0.3565$ and receives a reward of just $R \approx 0.0218$, because the convex cost $\frac{c}{2} I^2$ and diminishing trait returns $I^\gamma$ make matching the expected $P = 5.0$ reward level prohibitively costly. 
+
+This gap exposes two flaws in treating mere viability or survival as normatively adequate:
+
+1. **Asymmetry of Effort or Sacrifice:** The $P = 5.0$ agent reaches near maximal reward $(0.9965)$ through relatively minor investment $(0.1066)$. Reaching the same tier at $P = -5.0$ requires extraordinary, sustained over-investment and personal sacrifice $(28.3721)$, far beyond what rational, utility-maximising agents at $P = - 5.0$ actually choose $(0.3565)$. Pointing to a rare agent ("I see them all the time" doesn't make them not rare; rare is measure of odds and proportions) who clears that bar treats extreme self-sacrifice as if it were a neutral baseline.
+
+2. **Insufficiency of Enclave or Subcultural Existence:** The mere existence of a favourable subculture or alternative space does not establish parity if discovery, entry, and integration carry heavy friction. Even when spaces exist in principle where a proxy is less penalised, better received, or overtly coveted, asymmetric search and transition costs leave disadvantaged agents paying a hefty tax just to reach an equivalent position as another agent who very likely will just so happen to be in a favourable environment through no effort of their own.
+
+
+
+
+
+
 
 
 # Improvements

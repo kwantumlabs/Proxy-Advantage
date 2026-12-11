@@ -18,8 +18,8 @@ $$C(I) = \frac{c}{2}I^2$$
 with:
 
 - $$P$$ (proxy value) denoting the agent's proxy as it enters the evaluator's perception.
-- $$c \gt 0$$ (investment cost) determining the agent's convex cost of cultivating the internal trait.
-- $$0 \lt \gamma \lt 1$$ determining the how fast trait production saturates. 
+- $$c > 0$$ (investment cost) determining the agent's convex cost of cultivating the internal trait.
+- $$0 < \gamma < 1$$ determining the how fast trait production saturates. 
 
 Evaluators are instances of an Evaluator class parameterised by $$(\alpha, \beta)$$ where:
 
@@ -35,7 +35,7 @@ where $$\varepsilon \sim \mathcal{N}(0, \sigma^2)$$ represents the evaluation no
 Two scenarios are considered in the simulation:
 
 - Perfect evaluation ($$\sigma^2 = 0$$), which gives the agent's expected optimal investment in the trait
-- Noisy evaluation ($$\sigma^2 \gt 0$$)
+- Noisy evaluation ($$\sigma^2 > 0$$)
 
 The social reward is given by a sigmoid function:
 
@@ -68,9 +68,9 @@ The simulation produces:
 - A noisy scatter of realised optimal investments under noisy evaluation.
 - equal-reward contours, all points on which have equal $$r = \frac{1}{1 + e^{-x}}$$
 
-**Proposition: The relationship between optimal investment and proxy value given a single evaluator**
+**Proposition 1: The relationship between optimal investment and proxy value given a single linear evaluator**
 
-if $$\alpha, \beta, c > 0$$ under perfect evaluation, then
+For a single linear evaluator with $$\alpha, \beta > 0$$, trait production $T(I) = I^\gamma$ with $\gamma > 0$, sigmoid reward function $R(x) = \frac{1}{1 + e^{-x}}$, and agents with constant $c > 0$ that optimise $I^* = \arg \max_{I \geq 0} (R(x) - \frac{c}{2} I^2)$ under perfect evaluation:
 
 $$x < 0 \Leftrightarrow \large \frac{\partial I^*}{\partial P} > 0,$$
 
@@ -93,11 +93,11 @@ $$
 
 $$\implies P_{\text{peak}} = - \frac{\beta T(I_{\text{peak}}^*)}{\alpha}.$$
 
-And since $$I, \gamma > 0$$
+And since $$I, \gamma > 0$$,
 
-$$T(I_{\text{peak}}\^\*) = {I_{\text{peak}}\^\*}^\gamma > 0,$$
+$$T(I_{\text{peak}}\^\*) = {I_{\text{peak}}\^\*}^\gamma > 0.$$
 
-it follows that
+It follows that
 
 $$P_{\text{peak}} < 0$$
 
@@ -110,9 +110,9 @@ For $$\alpha, \beta > 0,$$ any agent $$P \geq 0$$ has
 
 $$x = \alpha P + \beta {I^*}^\gamma > 0$$
 
-and by the proposition
+and by Proposition 1,
 
-$$\large \frac{\partial I^*}{\partial P} < 0$$
+$$\large \frac{\partial I^*}{\partial P} < 0$$.
 
 Thus optimal investment decreases with proxy value or all agents who _aren't disadvantaged_ by their proxy. 
 
@@ -165,20 +165,87 @@ Under a single linear evaluator ($\alpha = 1.0$, $\beta = 2.0$, $c = 0.1$, $\gam
 - To attain the exact same reward level $R \approx 0.9965$ at $P = - 5.0$, an agent must invest $I_R(-5) \approx 28.3721$, more than **266** times the investment by the $P=5.0$ agent $(28.3721/0.1066 \approx 266.07)$.
 - A rational $P = - 5.0$ agent optimising under these conditions chooses $I^*(-5) \approx 0.3565$ and receives a reward of just $R \approx 0.0218$, because the convex cost $\frac{c}{2} I^2$ and diminishing trait returns $I^\gamma$ make matching the expected $P = 5.0$ reward level prohibitively costly. 
 
-This gap exposes two flaws in treating mere viability or survival as normatively adequate:
+| Metric | $P = 5.0$ (Reference) | $P = -5.0$ (Equilibrium) | $P = -5.0$ (On $R \approx 0.9965$ Contour) |
+| :--- | :--- | :--- | :--- |
+| **Investment (I)** | $I^*(5) \approx 0.1066$ | $I^*(-5) \approx 0.3565$ | $I_R(-5) \approx 28.3721$ |
+| **Social Reward (R)** | $\sim 0.9965$ | $\sim 0.0218$ | $\sim 0.9965$ |
+| **Effort Relative to $I^*(5)$** | $1.00\times$ | $3.34\times$ | $266.07\times$ |
 
-1. **Asymmetry of Effort or Sacrifice:** The $P = 5.0$ agent reaches near maximal reward $(0.9965)$ through relatively minor investment $(0.1066)$. Reaching the same tier at $P = -5.0$ requires extraordinary, sustained over-investment and personal sacrifice $(28.3721)$, far beyond what rational, utility-maximising agents at $P = - 5.0$ actually choose $(0.3565)$. Pointing to a rare agent ("I see them all the time" doesn't make them not rare; rare is measure of odds and proportions) who clears that bar treats extreme self-sacrifice as if it were a neutral baseline.
+Equilibrium investment $I^\*(P)$ is non-monotonic: a deeply disadvantaged agent agent in the saturated lower tail may invest less than a more advantaged peer rather than more. However, holding trait investment fixed at a higher-proxy agent's equilibrium optimum $I^\*(P_2)$ isolates the direct evaluative penalty of a lower proxy $P_1 < P_2$.
 
-2. **Insufficiency of Enclave or Subcultural Existence:** The mere existence of a favourable subculture or alternative space does not establish parity if discovery, entry, and integration carry heavy friction. Even when spaces exist in principle where a proxy is less penalised, better received, or overtly coveted, asymmetric search and transition costs leave disadvantaged agents paying a hefty tax just to reach an equivalent position as another agent who very likely will just so happen to be in a favourable environment through no effort of their own.
+For the single linear evaluator ($\alpha = 1.0$, $\beta = 2.0$, $c = 0.1$, $\gamma = 0.5$, zero noise), an agent at $P_2 = 5.0$ invests $I^\*(5) \approx 0.1066$ and obtains $R(5.0, I^\*(5.0)) \approx 0.9965$. An agent at $P_1 = -5.0$ who exerts the exact same effort $I^\*(5) \approx 0.1066$ receives:
+
+$$R(-5.0, I^*(5.0)) = \frac{1}{1 + e^{(-[1.0(-5.0) + 2.0(1.006)^{0.5}])}} \approx 0.0218$$ 
+
+Matching the $P_2 = 5.0$ agent's effort yields roughly $0.0218$ in reward - an iota of the roughly $0.9965$ the $P_2 = 5.0$ agent can expect. This demonstrates that unequal outcomes can (and are expected to) occur at equal effort because of the proxy term $\alpha P$.
+
+**Proposition 2: Strict Monotonicity of Equal-Effort Reward in Proxy**
+
+Under a single linear evaluator with $\alpha, \beta > 0$, trait production $T(I) = I^\gamma$ with $\gamma > 0$, and sigmoid reward function $R(x) = \frac{1}{1 + e^{-x}}$, for any two proxy values $P_1 < P_2$:
+
+$$R(P_{1}, I^\*(P_{2})) < R(P_{2}, I^\*(P_{2}))$$
+
+(under noiseless evaluation, or in expectation under zero-mean evaluation noise $\varepsilon$)
+
+Proof:
+
+Fix the trait investment of the $P_1$ and $P_2$ agents at $\overline{I} = I^*(P_{2}) \geq 0$, which yields a fixed trait output $T(\overline{I}) = \overline{I}^{\gamma} \geq 0$. Since $\alpha > 0$ and $P_1 < P_2$, multiplying by $\alpha$ preserves the strict inequality:
+
+$$\alpha P_1 < \alpha P_2$$
+
+Adding the identical term $\beta T(\overline{I})$ to both sides gives the corresponding evaluator scores under noiseless evaluation:
+
+$$x_1 = \alpha P_1  + \beta T(\overline{I}) < \alpha P_2  + \beta T(\overline{I}) = x_2$$
+
+**Lemma: $R(x) =  \frac{1}{1 + e^{-x}}$ is strictly increasing on ℝ**
+
+proof: 
+
+$$R'(x) = \frac{e^{-x}}{(1 + e^{-x})^2} > 0, \forall x \in ℝ$$
+
+$R$ applied to $x_1 < x_2$ therefore yields:
+
+$$R(x_1) < R(x_2) \Leftrightarrow \large R(P_{1}, I^\*(P_{2})) < R(P_{2}, I^\*(P_{2}))$$
+
+Under noisy evaluation with $\varepsilon \sim \mathcal{N}(0, \sigma^2)$, for every realisation of $\varepsilon$ we have $x_1 + \varepsilon < x_2 + \varepsilon$, hence $R(x_1 + \varepsilon) < R(x_2 + \varepsilon)$. Taking expectations over epsilon preserves the strict inequality. 
+
+These observations exposes three flaws in treating mere viability or survival as normatively adequate:
+
+1. **Asymmetry of Effort or Sacrifice:** The $P = 5.0$ agent reaches near maximal reward $(0.9965)$ through relatively minor investment $(0.1066)$. Reaching the same tier at $P = -5.0$ requires extraordinary, sustained over-investment and personal sacrifice $(28.3721)$, far beyond what rational, utility-maximising agents at $P = - 5.0$ actually choose $(0.3565)$. Pointing to a rare agent ("I see them all the time" doesn't make them not rare; rare is a measure in odds and proportions) who clears that bar treats extreme self-sacrifice as if it were a neutral baseline.
+
+2. **Unequal Returns to Equal Effort:** Even when a disadvantaged agent matches the exact investment level of an advantaged peer ($I = I^*(P_2)$ for $P_1 < P_2$), the lower proxy depresses the resulting reward. In general, then, lower outcomes cannot be proof of insufficient effort or character deficit. 
+
+3. **Insufficiency of Enclave or Subcultural Existence:** The mere existence of a favourable subculture or alternative space does not establish parity if discovery, entry, and integration carry heavy friction. Even when spaces exist in principle where a proxy is less penalised, better received, or overtly coveted, asymmetric search and transition costs leave disadvantaged agents paying a hefty tax just to reach an equivalent position as another agent who very likely will just so happen to be in a favourable environment through no effort of their own.
+
+Consequently, when an agent or group at low $P$ fails to match the standing of a high- $P$ peer, or does so only through extreme exertion, the outcome reflects structural evaluation and cost asymmetry rather than a lack of merit or moral worth. 
+
+## 5. Impression Management 
+
+Up to this point, the model treats an agent's proxy $P$ as fixed at the moment of evaluation. As noted in Section 2, however, evaluative rewards depend on the _perceived_ proxy value rather than any intrinsic reality behind it. When agent's realise that evaluators reward $P$ independently of the latent internal trait $T(I)$, proxy $P$ itself becomes a strategic margin of investment. 
+
+If an agent can alter their perceived proxy value from $P$ to $P + \Delta P$ at some management or signalling cost $C_P(\Delta P)$, their optimisation problem expands from choosing $I$ alone to jointly choosing $(I, \Delta P)$:
+
+$$U(I, \Delta P) = R(\alpha (P + \Delta P) + \beta T(I) + \varepsilon) - C(I) - C_P(\Delta P)$$
+
+1. **Asymmetric Incentives to Manage Proxies:** Just as marginal returns to trait investment vary sharply across the sigmoid, marginal returns to proxy management $\frac{\partial R}{\partial \Delta P} = \alpha R'(x)$ depend on the agent's starting proxy position. Agents sitting in steep or disadvantaged regions face intense structural pressure to manage, disguise, or augment their perceived proxy simply to avoid being written off in the lower tail, whereas already advantaged enjoy high baseline perception without needing to actively curate or defend their standing.
+
+2. **Crowding Out of Latent Trait Cultivation:** Empirically, disadvantaged agents frequently invest _more_ in genuine trait cultivation than their advantaged peers (matching the model's prediction in the moderately negative proxy regime). However, even if critics assume a worst-case scenario where proxy management _does_ crowd out latent trait cultivation, attributing that outcome to a moral deficit remains unjust because the underlying incentives are asymmetric. Condemning an agent for managing or concealing a stigmatised trait under persistent structural pressure, while crediting an advantaged peer with superior integrity for abstaining when they had no reason to engage in it in the first place, mistakes architectural asymmetry for a difference in character.   
+
+3. **Character Attribution Fallacy:** More generally, observers frequently treat conspicuous proxy management (such as credentialism, status signalling, or strategic manipulation/concealment of disadvantaged traits) as evidence of superficiality, inauthenticity, or poor moral character. Within a metacontext that heavily weights observable proxies, however, asymmetric proxy management is an endogenous response to differential evaluative pressure rather than an independent measure of virtue.
+
+## 6. Interventions
+
+### 6.1 Why Preference Pluralism Alone Fails
+
+The first thing I tried was diversifying evaluator preferences by introducing evaluators who favour low- $P$ agents ($\alpha_i < 0$) alongside those who favour high- $P$ agents ($\alpha_i > 0$), having agents encounter these evaluators randomly ($w_i = 1/N$ to start), and then maximising:
+
+$$𝔼[U(I, P)] = \sum_{i=1}^{N} w_i R(\alpha_i P + \beta_i T(I)) - C(I)$$
+
+In a non-linear reward environment, however, balancing opposing biases under random encounter produces polarisation rather than neutrality.
 
 
 
-
-
-
-
-
-# Improvements
+## 7. Improvements
 
 random sampling of mus so as not to hardcode in or out the boundaries
 

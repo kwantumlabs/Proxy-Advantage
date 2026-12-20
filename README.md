@@ -72,49 +72,23 @@ The simulation produces:
 
 For a single linear evaluator with $$\alpha, \beta > 0$$, trait production $T(I) = I^\gamma$ with $\gamma > 0$, sigmoid reward function $R(x) = \frac{1}{1 + e^{-x}}$, and agents with constant $c > 0$ that optimise $I^* = \arg \max_{I \geq 0} (R(x) - \frac{c}{2} I^2)$ under perfect evaluation:
 
-$$x < 0 \Leftrightarrow \large \frac{\partial I^*}{\partial P} > 0,$$
-
-$$x = 0 \Leftrightarrow \large \frac{\partial I^*}{\partial P} = 0,$$
-
-and
-
-$$x > 0 \Leftrightarrow \large \frac{\partial I^*}{\partial P} < 0.$$
-
+$$x < 0 \Leftrightarrow \large \frac{\partial I^\*}{\partial P} > 0, \qquad x = 0 \Leftrightarrow \large \frac{\partial I^\*}{\partial P} = 0, \qquad x > 0 \Leftrightarrow \large \frac{\partial I^*}{\partial P} < 0.$$
 
 **Corollary 1: Peak effort occurs at a negative proxy value**
 
 Proof:
 
 $$
-\large \frac{\partial I\^\*}{\partial P} = 0 
-\implies 
-x = \alpha P_{\text{peak}} + \beta T(I_{\text{peak}}\^\*) = 0
-$$
+\large \frac{\partial I\^\*}{\partial P} = 0  \implies  x = \alpha P_{\text{peak}} + \beta T(I_{\text{peak}}\^\*) = 0 \implies P_{\text{peak}} = - \frac{\beta T(I_{\text{peak}}^*)}{\alpha}.$$
 
-$$\implies P_{\text{peak}} = - \frac{\beta T(I_{\text{peak}}^*)}{\alpha}.$$
-
-And since $$I, \gamma > 0$$,
-
-$$T(I_{\text{peak}}\^\*) = {I_{\text{peak}}\^\*}^\gamma > 0.$$
-
-It follows that
-
-$$P_{\text{peak}} < 0$$
+And since $I, \gamma > 0$, $T(I_{\text{peak}}\^\*) = {I_{\text{peak}}\^\*}^\gamma > 0$. It follows that $P_{\text{peak}} < 0.$
 
 
 **Corollary 2: Proxy-advantaged agents are disincentivised from investing because of their already favourable evaluation**
 
 Proof:
 
-For $$\alpha, \beta > 0,$$ any agent $$P \geq 0$$ has
-
-$$x = \alpha P + \beta {I^*}^\gamma > 0$$
-
-and by Proposition 1,
-
-$$\large \frac{\partial I^*}{\partial P} < 0$$.
-
-Thus optimal investment decreases with proxy value or all agents who _aren't disadvantaged_ by their proxy. 
+For $$\alpha, \beta > 0,$$ any agent with $$P \geq 0$$ has $x = \alpha P + \beta {I^\*}^\gamma > 0$. By Proposition 1, $\large \frac{\partial I^\*}{\partial P} < 0$. Thus optimal investment decreases with proxy value or all agents who _aren't disadvantaged_ by their proxy. 
 
 The simulation reveals 3 distinct regimes:
 
@@ -175,7 +149,7 @@ Equilibrium investment $I^\*(P)$ is non-monotonic: a deeply disadvantaged agent 
 
 For the single linear evaluator ($\alpha = 1.0$, $\beta = 2.0$, $c = 0.1$, $\gamma = 0.5$, zero noise), an agent at $P_2 = 5.0$ invests $I^\*(5) \approx 0.1066$ and obtains $R(5.0, I^\*(5.0)) \approx 0.9965$. An agent at $P_1 = -5.0$ who exerts the exact same effort $I^\*(5) \approx 0.1066$ receives:
 
-$$R(-5.0, I^*(5.0)) = \frac{1}{1 + e^{(-[1.0(-5.0) + 2.0(1.006)^{0.5}])}} \approx 0.0218$$ 
+$$R(-5.0, I^*(5.0)) = \frac{1}{1 + e^{(-[1.0(-5.0) + 2.0(0.1066)^{0.5}])}} \approx 0.0218$$ 
 
 Matching the $P_2 = 5.0$ agent's effort yields roughly $0.0218$ in reward - an iota of the roughly $0.9965$ the $P_2 = 5.0$ agent can expect. This demonstrates that unequal outcomes can (and are expected to) occur at equal effort because of the proxy term $\alpha P$.
 
@@ -201,7 +175,7 @@ $$x_1 = \alpha P_1  + \beta T(\overline{I}) < \alpha P_2  + \beta T(\overline{I}
 
 proof: 
 
-$$R'(x) = \frac{e^{-x}}{(1 + e^{-x})^2} > 0, \forall x \in ℝ$$
+$$R'(x) = \frac{e^{-x}}{(1 + e^{-x})^2} > 0, \qquad \forall x \in ℝ$$
 
 $R$ applied to $x_1 < x_2$ therefore yields:
 
@@ -282,15 +256,15 @@ $$x_i = -\alpha_i \left\vert \frac{P-\mu_i}{\delta} \right\vert ^ k + \beta_i T(
 
 To capture structural skew in both _which_ ideal points exist and _how forgiving_ evaluators are around them, the ideal-point model adds two population-level considerations:
 
-1. **Skewed ideal point $\mu_i$ distribution:** Rather than spacing ideal points uniformly in $[P_\text{max}, P_\text{min}]$, I concentrate more evaluators toward higher proxy values:
+1. **Skewed ideal point $\mu_i$ distribution:** Rather than spacing ideal points uniformly in $[P_\text{min}, P_\text{max}]$, I concentrate more evaluators toward higher proxy values:
 
-$$\mu_{i} = P_\text{min} + (P_\text{max} - P_\text{min}) u_{i} ^ \text{skew power}, u_{i} \sim \mathcal{U}(0,1)$$ 
+$$\mu_{i} = P_\text{min} + (P_\text{max} - P_\text{min}) u_{i} ^ \text{skew power}, \qquad u_{i} \sim \mathcal{U}(0,1)$$ 
 
-In the metacontext, this means the centre of gravity of evaluator's ideal tastes sits above the midpoint. 
+with a $$\text{skew power}< 1$$. In the metacontext, this means the centre of gravity of evaluator's ideal tastes sits above the midpoint. 
 
 2. **$\mu_i$ dependent tolerance widths $\delta(\mu_i)$:** Evaluators also differ in how wide their tolerance cloud is. Evaluators with lower ideal points $\mu_i$ are probably more tolerant (wider tolerance clouds), while evaluator's with higher ideal points are less tolerant (narrower tolerance clouds):
 
-$$\text{frac}(\mu_i) = \text{clip}\left( \frac{\mu_\text{max} - \mu_i}{\mu_\text{max} - \mu_\text{min}}, 0, 1 \right), \delta(\mu_i) = \delta_\text{min} + (\delta_\text{max} - \delta_\text{min})\text{frac}(\mu_i)$$
+$$\text{frac}(\mu_i) = \text{clip}\left( \frac{\mu_\text{max} - \mu_i}{\mu_\text{max} - \mu_\text{min}}, 0, 1 \right), \qquad \delta(\mu_i) = \delta_\text{min} + (\delta_\text{max} - \delta_\text{min})\text{frac}(\mu_i)$$
 
 **Proposition 3: Necessary and Sufficient Condition for Effort Neutrality** 
 
@@ -300,13 +274,17 @@ $$x_i(P, I) = g_i(P) + \beta_i T(I)$$
 
 where $g_i(P)$ is the proxy term (linear or ideal point), $\beta_i > 0$, $T(I) = I^\gamma (0 < \gamma < 1)$, $C(I) = \frac{c}{2} I^2 (c > 0)$, and $R(x) = \frac{1}{1 + e^{-x}}$.
 
-$$\frac{\partial I^\*}{\partial P} = 0 \Leftrightarrow \frac{\partial}{\partial P} \sum_{i=1}^{N} w_i \beta_i R'(P, I)T'(I) = 0$$
+$$\frac{\partial I^\*}{\partial P} = 0 \Leftrightarrow \frac{\partial}{\partial P} \sum_{i=1}^{N} w_i \beta_i R'(x_i)T'(I) = 0$$
 
-To satisfy $\frac{\partial}{\partial P} \sum_{i=1}^{N} w_i \beta_i R'(P, I)T'(I) = 0$ without modifying evaluator preferences ($g_i(P), \beta_i$), the reward function ($R$), or making trait cultivation $(T(I))$ proxy-dependent, the only remaining degree of freedom is the encounter weight $w_i$. With $w_i(P)$, architectural routing can adjust exposure across evaluators so that curvature in the optimal investment with respect to proxy is neutralised:
+To satisfy $\frac{\partial}{\partial P} \sum_{i=1}^{N} w_i \beta_i R'(P, I)T'(I) = 0$ without modifying evaluator preferences ($g_i(P), \beta_i$), the reward function ($R$), or making trait cultivation $(T(I))$ proxy-dependent, the only remaining degree of freedom is the encounter weight $w_i$. With $w_i(P)$, softmax architectural routing can adjust exposure across evaluators so that curvature in the optimal investment with respect to proxy is neutralised:
 
 $$w_i(P) = \frac{\pi_i e^{\tau g_i(P)}}{\sum_{j=1}^{N} \pi_j e^{\tau g_j(P)}}$$
 
 where $\pi_i \geq 0$ ($\sum_{i=1}^{N} \pi_i = 1$) is the base encounter weight for evaluator $i$ before any routing enters the picture.  
+
+![Plural ideal-point evaluators with affinity routing](images/plural-ideal-affinity.png)
+
+figure 4: $50$ evaluators, $\alpha = 1.5$, $\beta = 2.0$, $k = 4.0$, $\tau = 2.0$, $\pi_i = 1/50$
 
 ## 7. Improvements 
 

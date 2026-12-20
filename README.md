@@ -217,7 +217,7 @@ These observations exposes three flaws in treating mere viability or survival as
 
 3. **Insufficiency of Enclave or Subcultural Existence:** The mere existence of a favourable subculture or alternative space does not establish parity if discovery, entry, and integration carry heavy friction. Even when spaces exist in principle where a proxy is less penalised, better received, or overtly coveted, asymmetric search and transition costs leave disadvantaged agents paying a hefty tax just to reach an equivalent position as another agent who very likely will just so happen to be in a favourable environment through no effort of their own.
 
-Consequently, when an agent or group at low $P$ fails to match the standing of a high- $P$ peer, or does so only through extreme exertion, the outcome reflects structural evaluation and cost asymmetry rather than a lack of merit or moral worth. 
+Consequently, when an agent or group at low $P$ fails to match the standing of a $\text{high-}P$ peer, or does so only through extreme exertion, the outcome reflects structural evaluation and cost asymmetry rather than a lack of merit or moral worth. 
 
 ## 5. Impression Management 
 
@@ -235,18 +235,79 @@ $$U(I, \Delta P) = R(\alpha (P + \Delta P) + \beta T(I) + \varepsilon) - C(I) - 
 
 ## 6. Interventions
 
-### 6.1 Why Preference Pluralism Alone Fails
+The aim is to neutralise P-dependence in $I^\*$ ($\frac{\partial I^\*}{\partial P} = 0$).
 
-The first thing I tried was diversifying evaluator preferences by introducing evaluators who favour low- $P$ agents ($\alpha_i < 0$) alongside those who favour high- $P$ agents ($\alpha_i > 0$), having agents encounter these evaluators randomly ($w_i = 1/N$ to start), and then maximising:
+### 6.1 Why Naive Preference Pluralism Alone Fails
+
+![Plural linear evaluators with random encounters](images/Plural-Linear-Random.png)
+
+Figure 3: $\alpha_i \sim \mathcal{N}(0, 3)$, $\beta_i = 2.0$, $N = 50$, noise $\sigma^2 = 0.1$ 
+
+The first thing I tried was diversifying evaluator preferences by introducing evaluators who favour $\text{low-}P$ agents ($\alpha_i < 0$) alongside those who favour $\text{high-}P$ agents ($\alpha_i > 0$), having agents encounter these evaluators randomly ($w_i = 1/N$ to start), and then maximising:
 
 $$𝔼[U(I, P)] = \sum_{i=1}^{N} w_i R(\alpha_i P + \beta_i T(I)) - C(I)$$
 
 In a non-linear reward environment, however, balancing opposing biases under random encounter produces polarisation rather than neutrality.
 
+Two regimes emerge:
 
+- **Moderate $|P|$ agents:** Near the centre of the proxy distribution, agents face evaluators across the full spectrum of $\alpha_i$, including a substantial mass for whom $\alpha_i P \approx 0$. These evaluators remain on or near the steepest part of the sigmoid reward function, so small increases in $T(I)$ still produce meaningful marginal reward $(R'(x) \gg 0)$. Because their outcomes remain responsive to effort across a non-trivial share of encounters, these agents continue to invest substantially. 
 
-## 7. Improvements
+- **Extreme $|P|$ agents:** At large $|P|$, agents sit in the saturated upper tail for sympathetic evaluators ($R'(x) \rightarrow 0$) and the saturated lower tail for hostile evaluators ($R'(x) \rightarrow 0$). I.e., their environment is composed only of zealots and bigots. Because neither group updates its evaluation in response to $T(I)$, expected marginal reward collapses and optimal investment falls toward zero ($I^*(P) \rightarrow 0$).
 
-random sampling of mus so as not to hardcode in or out the boundaries
+### 6.2 Architectural Routing
 
-upper tolerance of higher mus with lower intolerance
+I suspect that some of the problem arises because of how preference itself is represented in the linear evaluator case. Under $x_i = \alpha_i P + \beta_i T(I)$, a $P_1$ agent with $P_2 > P_1 > 0$ is always disadvantaged relative to the $P_2$ agent when $\alpha > 0$ (i.e., in the regime that favours them both) and there's nothing the $P_1$ agent can do about that except work harder. In other words, if your proxy value isn't extreme, you are strictly worse off than an agent whose proxy value is extreme. I hypothesise that a more realistic way to model diverse tastes is an ideal-point formulation, where each evaluator $i$ has a preferred proxy value $\mu_i$ and penalises deviations from it. 
+
+We arrive at the functional form for this proxy penalty via three considerations:
+
+1. The simplest ideal-point penalty is $-\alpha |P - \mu_i|$. While it captures distance from an ideal, it imposes a constant marginal penalty even for negligible deviations from $\mu_i$. In reality, we wouldn't expect evaluators to treat a tiny departure from their ideal with the same strictness as a large one. Most people probably have some "cloud" or tolerance band of minimal penalty around what they prefer.
+
+2. Introducing a deadzone (zero penalty inside some radius $\delta$, linear penalty outside) creates that tolerance band. But it also has sharp kinks at $P = \mu_i \pm \delta$. This also isn't quite consistent with my intuition about how people engage with their preferences and it also complicates analysis and optimisation.
+
+3. To combine a flat, forgiving region around $\mu_i$ with continuity and smoothness everywhere, we generalise to a scaled power penalty:
+
+$$-\alpha \left\vert \frac{P-\mu_i}{\delta} \right\vert ^ k$$
+
+where:
+
+- $\mu_i$ is evaluator $i\text{'s}$ ideal proxy value.
+- $\delta > 0$ sets the width of the low-penalty cloud around $\mu_i$.
+- $k$ controls the sharpness of the transition: values $k > 0$ give a flatter, more forgiving plateau near $\mu_i$, since $|(P-\mu_i)/\delta| < 1$ shrinks when raised to a higher power, and penalises $P$ when further from $\mu_i$ ($|(P-\mu_i)/\delta| > 1$ grows when raised to a higher power).
+- $\alpha \geq 0$ scales the overall strength of the proxy penalty.  
+
+With this proxy term, the evaluator scores agents as:
+
+$$x_i = -\alpha_i \left\vert \frac{P-\mu_i}{\delta} \right\vert ^ k + \beta_i T(I) + \varepsilon_i$$
+
+To capture structural skew in both _which_ ideal points exist and _how forgiving_ evaluators are around them, the ideal-point model adds two population-level considerations:
+
+1. **Skewed ideal point $\mu_i$ distribution:** Rather than spacing ideal points uniformly in $[P_\text{max}, P_\text{min}]$, I concentrate more evaluators toward higher proxy values:
+
+$$\mu_{i} = P_\text{min} + (P_\text{max} - P_\text{min}) u_{i} ^ \text{skew power}, u_{i} \sim \mathcal{U}(0,1)$$ 
+
+In the metacontext, this means the centre of gravity of evaluator's ideal tastes sits above the midpoint. 
+
+2. **$\mu_i$ dependent tolerance widths $\delta(\mu_i)$:** Evaluators also differ in how wide their tolerance cloud is. Evaluators with lower ideal points $\mu_i$ are probably more tolerant (wider tolerance clouds), while evaluator's with higher ideal points are less tolerant (narrower tolerance clouds):
+
+$$\text{frac}(\mu_i) = \text{clip}\left( \frac{\mu_\text{max} - \mu_i}{\mu_\text{max} - \mu_\text{min}}, 0, 1 \right), \delta(\mu_i) = \delta_\text{min} + (\delta_\text{max} - \delta_\text{min})\text{frac}(\mu_i)$$
+
+**Proposition 3: Necessary and Sufficient Condition for Effort Neutrality** 
+
+Consider a metacontext with $N$ evaluators and encounter weights $w_i \geq 0 (\sum_{i=1}^{N} w_i = 1)$. Let each evaluator's noiseless evaluation score be:
+
+$$x_i(P, I) = g_i(P) + \beta_i T(I)$$
+
+where $g_i(P)$ is the proxy term (linear or ideal point), $\beta_i > 0$, $T(I) = I^\gamma (0 < \gamma < 1)$, $C(I) = \frac{c}{2} I^2 (c > 0)$, and $R(x) = \frac{1}{1 + e^{-x}}$.
+
+$$\frac{\partial I^\*}{\partial P} = 0 \Leftrightarrow \frac{\partial}{\partial P} \sum_{i=1}^{N} w_i \beta_i R'(P, I)T'(I) = 0$$
+
+To satisfy $\frac{\partial}{\partial P} \sum_{i=1}^{N} w_i \beta_i R'(P, I)T'(I) = 0$ without modifying evaluator preferences ($g_i(P), \beta_i$), the reward function ($R$), or making trait cultivation $(T(I))$ proxy-dependent, the only remaining degree of freedom is the encounter weight $w_i$. With $w_i(P)$, architectural routing can adjust exposure across evaluators so that curvature in the optimal investment with respect to proxy is neutralised:
+
+$$w_i(P) = \frac{\pi_i e^{\tau g_i(P)}}{\sum_{j=1}^{N} \pi_j e^{\tau g_j(P)}}$$
+
+where $\pi_i \geq 0$ ($\sum_{i=1}^{N} \pi_i = 1$) is the base encounter weight for evaluator $i$ before any routing enters the picture.  
+
+## 7. Improvements 
+
+**Asymmetric tolerance bands $(\delta_\text{below}, \delta_\text{above})$:** Replace the single scalar $\delta(\mu_i)$ in the ideal-point proxy term with directional tolerances so evaluators can forgive overshooting more than undershooting (or vice versa). In particular, $\text{high-}\mu$ evaluators would possess a wide upper tolerance (very accepting of proxies above $\mu_i$) but a narrow lower tolerance (intolerant of proxies below $\mu_i$).

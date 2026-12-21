@@ -59,7 +59,7 @@ The Metacontext is an instance of the Metacontext class parameterised by two lis
 
 ## 3. Results
 
-![curve of optimal investment vs proxy value](images/proxy-advantage-2.png)
+![curve of optimal investment vs proxy value](images/single-linear-optimal.png)
 Figure 1: simulation for $$300$$ agents with proxy values linearly spaced in $[-6,6]$, $c = 0.1$, $\gamma = 0.5$, 1 evaluator with $\alpha = 1.0$ and $\beta = 2.0$, $\sigma^2 = 0.1$.
 
 The simulation produces:

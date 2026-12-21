@@ -129,7 +129,7 @@ Evaluating social arrangements or subcultures by whether they are "viable" (whet
 
 To see this, trace the equal-reward contour corresponding to the reward obtained by an agent with proxy $P = 5.0$ acting normally (i.e., choosing its utility-maximising investment $I^*{(5)}$) 
 
-![Equal-reward contour for P=5 optimal reward with P=-5 marked on the line](images/P-5-Optimal.png)
+![Equal-reward contour for P=5 optimal reward with P=-5 marked on the line](images/p-5-optimal.png)
 
 Figure 2: Equal-reward contour corresponding to a $P=5$ agent's reward when acting normally under a single linear evaluator ($\alpha = 1.0$, $\beta = 2.0$, $c = 0.1$, $\gamma = 0.5$).
 
@@ -213,7 +213,7 @@ The aim is to neutralise P-dependence in $I^\*$ ($\frac{\partial I^\*}{\partial 
 
 ### 6.1 Why Naive Preference Pluralism Alone Fails
 
-![Plural linear evaluators with random encounters](images/Plural-Linear-Random.png)
+![Plural linear evaluators with random encounters](images/plural-linear-random.png)
 
 Figure 3: $\alpha_i \sim \mathcal{N}(0, 3)$, $\beta_i = 2.0$, $N = 50$, noise $\sigma^2 = 0.1$ 
 
